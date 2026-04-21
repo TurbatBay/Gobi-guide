@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8" />
+<title>Өмнөговь — A Field Guide to the South Gobi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Mongolian:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ——————————————————————————————————————————————
+   South Gobi Field Guide — print booklet
+   —————————————————————————————————————————————— */
+
+:root {
+  /* Palette: sand (default) */
+  --bg: #f3ece0;
+  --paper: #f7f1e6;
+  --ink: #201a14;
+  --ink-2: #4a3f30;
+  --ink-3: #7a6b55;
+  --rule: #d9cdb5;
+  --accent: #b45a2b;       /* terracotta */
+  --accent-deep: #7a3412;
+  --accent-soft: #e9c9a8;
+  --sky-1: #e8dcc0;
+  --sky-2: #d9c7a0;
+  --dune-1: #c9a06e;
+  --dune-2: #9e7642;
+  --dune-3: #6b4a24;
+  --shadow: rgba(50, 30, 10, 0.08);
+
+  /* Type */
+  --ff-display: "Instrument Serif", "Noto Serif Mongolian", Georgia, serif;
+  --ff-body: "IBM Plex Sans", "Noto Serif Mongolian", system-ui, sans-serif;
+  --ff-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-body: 10.5pt;
+  --lh-body: 1.55;
+
+  /* Layout — A4 at ~96dpi preview */
+  --page-w: 794px;   /* 210mm */
+  --page-h: 1123px;  /* 297mm */
+  --page-pad: 56px;
+
+  --density-gap: 18px;
+}
+
+/* ——— Palette variants ——— */
+[data-palette="dusk"] {
+  --bg: #ece4d8;
+  --paper: #efe6d7;
+  --ink: #1a1622;
+  --ink-2: #3d3448;
+  --ink-3: #6e6278;
+  --rule: #c9bdb0;
+  --accent: #7f5aa8;
+  --accent-deep: #3d2a5a;
+  --accent-soft: #d8c8e4;
+  --sky-1: #c8b9d4;
+  --sky-2: #9a86b3;
+  --dune-1: #b48d6a;
+  --dune-2: #7e5a3c;
+  --dune-3: #3d2c1e;
+}
+[data-palette="bone"] {
+  --bg: #ece8df;
+  --paper: #f5f1e8;
+  --ink: #111111;
+  --ink-2: #3a3a38;
+  --ink-3: #7a7a73;
+  --rule: #d7d1c4;
+  --accent: #111111;
+  --accent-deep: #000000;
+  --accent-soft: #e4dfd1;
+  --sky-1: #e2ddd0;
+  --sky-2: #c9c1af;
+  --dune-1: #b9ad94;
+  --dune-2: #857a62;
+  --dune-3: #4a4334;
+}
+[data-palette="ember"] {
+  --bg: #efe2d1;
+  --paper: #f4e6cf;
+  --ink: #2a130a;
+  --ink-2: #5a2a14;
+  --ink-3: #8b5a3c;
+  --rule: #d9b88f;
+  --accent: #c4391a;
+  --accent-deep: #7a1a08;
+  --accent-soft: #f2c9a4;
+  --sky-1: #f2cfa0;
+  --sky-2: #e39858;
+  --dune-1: #b4572a;
+  --dune-2: #7a2f12;
+  --dune-3: #3a1608;
+}
+
+/* ——— Type variants ——— */
+[data-type="modern"] {
+  --ff-display: "IBM Plex Sans", system-ui, sans-serif;
+  --ff-body: "IBM Plex Sans", system-ui, sans-serif;
+}
+[data-type="contrast"] {
+  --ff-display: "Instrument Serif", Georgia, serif;
+  --ff-body: "IBM Plex Mono", monospace;
+  --fs-body: 9.5pt;
+}
+
+/* ——— Density ——— */
+[data-density="compact"] { --density-gap: 12px; --fs-body: 9.5pt; --lh-body: 1.45; }
+[data-density="airy"]    { --density-gap: 26px; --fs-body: 11pt;  --lh-body: 1.65; }
+
+/* ——— Paper variants ——— */
+[data-paper="ivory"]    { --paper: #f9f3e4; --bg: #eee7d5; }
+[data-paper="kraft"]    { --paper: #e8d9b9; --bg: #d8c8a4; --rule: #b9a478; }
+[data-paper="cloud"]    { --paper: #f5f2ea; --bg: #e7e3d8; }
+
+/* —————————————————————————————— Base */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "ss02";
+  padding: 96px 0 80px;
+}
+
+/* —————————————————————————————— Chrome */
+.chrome {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.chrome-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  color: var(--accent);
+  line-height: 1;
+}
+.brand-text {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.chrome-actions { display: flex; align-items: center; gap: 10px; }
+.lang-toggle {
+  display: inline-flex;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 3px;
+}
+.lang-btn {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border: none; background: transparent; cursor: pointer;
+  border-radius: 999px;
+  color: var(--ink-3);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.print-btn {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 7px 14px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.print-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* —————————————————————————————— Book */
+.book {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 4px var(--shadow), 0 20px 60px var(--shadow);
+  padding: var(--page-pad);
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  break-after: page;
+}
+.page[data-bleed="true"] {
+  padding: 0;
+}
+
+/* Running header / footer */
+.runner {
+  position: absolute;
+  left: var(--page-pad); right: var(--page-pad);
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex; justify-content: space-between;
+}
+.runner.top { top: 24px; }
+.runner.bot { bottom: 24px; }
+
+/* Folio number */
+.folio {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lang swap */
+[data-en], [data-mn] { display: inline; }
+body[data-lang="en"] [data-mn]:not([data-en]) { display: none; }
+body[data-lang="mn"] [data-en]:not([data-mn]) { display: none; }
+body[data-lang="en"] .lang-only-mn { display: none !important; }
+body[data-lang="mn"] .lang-only-en { display: none !important; }
+
+/* When both attributes exist on one node, swap innerText */
+/* handled in JS */
+
+/* —————————————————————————————— Typography */
+h1, h2, h3, h4 { margin: 0; font-weight: 400; }
+.display {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+.eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.caps {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.rule {
+  height: 1px; background: var(--rule); border: 0; margin: 0;
+}
+.thick-rule { height: 2px; background: var(--ink); border: 0; margin: 0; }
+
+/* —————————————————————————————— Cover */
+.cover {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+}
+.cover-scene {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.cover-sky {
+  position: absolute; top: 0; left: 0; right: 0; height: 62%;
+  background:
+    radial-gradient(ellipse 70% 55% at 72% 85%, color-mix(in oklab, var(--accent) 38%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, var(--sky-1) 0%, color-mix(in oklab, var(--sky-2) 100%, transparent) 100%);
+}
+.cover-sun {
+  position: absolute;
+  width: 180px; height: 180px;
+  right: 18%; top: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 70%, #fff) 0%, var(--accent) 60%, transparent 75%);
+  filter: blur(0.5px);
+  opacity: 0.9;
+}
+.cover-dunes {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 55%;
+}
+.dune {
+  position: absolute; left: -10%; right: -10%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.dune-a {
+  bottom: 32%; height: 42%;
+  background: linear-gradient(180deg, var(--dune-1) 0%, color-mix(in oklab, var(--dune-1) 80%, var(--dune-2)) 100%);
+  transform: scaleX(1.3);
+}
+.dune-b {
+  bottom: 12%; height: 38%;
+  left: -20%; right: 20%;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--dune-2) 90%, var(--dune-1)) 0%, var(--dune-2) 100%);
+  transform: scaleX(1.5) translateX(5%);
+}
+.dune-c {
+  bottom: -5%; height: 35%;
+  left: 10%; right: -30%;
+  background: linear-gradient(180deg, var(--dune-3) 0%, color-mix(in oklab, var(--dune-3) 80%, #000) 100%);
+  transform: scaleX(1.4);
+}
+.cover-grain {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(0,0,0,0.02) 3px, rgba(0,0,0,0.02) 4px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.cover-content {
+  position: relative;
+  z-index: 2;
+  padding: 72px 56px 56px;
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--paper);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+.cover-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  color: var(--ink);
+}
+.cover-title-block { color: var(--ink); }
+.cover-title-block .eyebrow { color: var(--ink-2); }
+.cover-mongolian {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 96px;
+  line-height: 0.9;
+  color: var(--ink);
+  margin-top: 10px;
+}
+.cover-english {
+  font-family: var(--ff-display);
+  font-size: 44px;
+  font-style: italic;
+  line-height: 0.95;
+  color: var(--paper);
+  max-width: 80%;
+  margin-top: 8px;
+}
+.cover-foot {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  color: var(--paper);
+}
+.cover-meta {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.cover-edition {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* —————————————————————————————— Two-col layouts */
+.cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--density-gap) + 10px);
+}
+.cols-12-8 {
+  display: grid;
+  grid-template-columns: 12fr 8fr;
+  gap: calc(var(--density-gap) + 10px);
+}
+
+/* —————————————————————————————— Welcome page */
+.welcome-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  flex: 1;
+  margin-top: 40px;
+}
+.welcome-title {
+  font-family: var(--ff-display);
+  font-size: 56px;
+  font-style: italic;
+  line-height: 0.95;
+  color: var(--ink);
+}
+.welcome-lede {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  max-width: 30ch;
+  margin-top: 20px;
+}
+.welcome-body p {
+  margin: 0 0 var(--density-gap);
+  color: var(--ink-2);
+}
+.toc {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-top: 12px;
+}
+.toc-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dotted var(--rule);
+  align-items: baseline;
+}
+.toc-num {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.toc-title {
+  font-family: var(--ff-display);
+  font-size: 15px;
+  color: var(--ink);
+}
+.toc-page {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* —————————————————————————————— At-a-glance / facts */
+.bigstat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.bigstat-val {
+  font-family: var(--ff-display);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ink);
+}
+.bigstat-lbl {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+  margin-top: 14px;
+}
+
+/* —————————————————————————————— Map */
+.map-card {
+  background: color-mix(in oklab, var(--paper) 96%, var(--ink) 4%);
+  border: 1px solid var(--rule);
+  padding: 22px;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.map-svg-wrap {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+.map-svg-wrap svg { width: 100%; height: 100%; display: block; }
+
+.map-legend {
+  display: flex; gap: 22px; flex-wrap: wrap;
+  font-family: var(--ff-mono); font-size: 9.5px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3);
+}
+.legend-dot {
+  display: inline-block; width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.legend-line {
+  display: inline-block; width: 20px; height: 2px;
+  background: var(--ink);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* —————————————————————————————— Day pages */
+.day-hero {
+  position: relative;
+  height: 46%;
+  margin: calc(var(--page-pad) * -1) calc(var(--page-pad) * -1) 0;
+  overflow: hidden;
+}
+.day-body {
+  padding-top: 30px;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 36px;
+  flex: 1;
+}
+.day-number {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 160px;
+  line-height: 0.85;
+  color: var(--ink);
+}
+.day-title {
+  font-family: var(--ff-display);
+  font-size: 38px;
+  line-height: 1;
+  margin-top: 8px;
+  color: var(--ink);
+}
+.day-subtitle {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--accent-deep);
+  margin-top: 6px;
+}
+.day-meta {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+.day-meta dt {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.day-meta dd {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--ink);
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+.tl-row:last-child { border-bottom: 1px solid var(--rule); }
+.tl-time {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent-deep);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+.tl-body h4 {
+  font-family: var(--ff-display);
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.tl-body p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* Callout tip */
+.callout {
+  border: 1px solid var(--accent);
+  background: color-mix(in oklab, var(--accent-soft) 60%, var(--paper));
+  padding: 16px 18px;
+  margin-top: 16px;
+  position: relative;
+}
+.callout .eyebrow { color: var(--accent-deep); display: block; margin-bottom: 4px; }
+.callout p { margin: 0; color: var(--ink); font-size: 10.5px; line-height: 1.5; }
+
+/* —————————————————————————————— Scene illustrations (CSS) */
+.scene {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.scene-label {
+  position: absolute;
+  bottom: 14px; left: 20px;
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  z-index: 3;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Yolyn Am — ice canyon */
+.scene-yol { background: linear-gradient(180deg, #c7d6dc 0%, #a8bcc5 40%, #7d949f 100%); }
+.scene-yol::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(105deg, #4a5560 0 48%, transparent 48%),
+    linear-gradient(75deg, transparent 52%, #3d4752 52%);
+  opacity: 0.85;
+  clip-path: polygon(0 35%, 100% 25%, 100% 100%, 0 100%);
+}
+.scene-yol::after {
+  content: ""; position: absolute;
+  left: 18%; right: 18%; bottom: 0; height: 40%;
+  background: linear-gradient(180deg, #dce7eb 0%, #b3c5cc 100%);
+  clip-path: polygon(0 95%, 10% 85%, 22% 92%, 40% 78%, 55% 90%, 72% 82%, 100% 92%, 100% 100%, 0 100%);
+}
+
+/* Khongoryn Els — dunes */
+.scene-khong {
+  background: linear-gradient(180deg, #f2cfa0 0%, #e8b077 45%, #c68548 100%);
+}
+.scene-khong::before {
+  content: ""; position: absolute;
+  left: -10%; right: -10%; bottom: 0; height: 70%;
+  background: linear-gradient(180deg, #d09862 0%, #9a6a38 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: scaleX(1.3);
+}
+.scene-khong::after {
+  content: ""; position: absolute;
+  left: -20%; right: -20%; bottom: -5%; height: 45%;
+  background: linear-gradient(180deg, #7a4d22 0%, #4a2d0e 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: scaleX(1.5);
+}
+.sun {
+  position: absolute; width: 110px; height: 110px;
+  right: 18%; top: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d6 0%, #f2c788 60%, transparent 75%);
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* Bayanzag — flaming cliffs */
+.scene-bayan {
+  background: linear-gradient(180deg, #f3d5a3 0%, #e39858 55%, #a94418 100%);
+}
+.scene-bayan::before {
+  content: ""; position: absolute;
+  left: 0; right: 0; bottom: 0; height: 52%;
+  background: linear-gradient(180deg, #c4541c 0%, #7a2808 100%);
+  clip-path: polygon(0 45%, 12% 35%, 20% 42%, 30% 28%, 42% 38%, 55% 26%, 68% 36%, 80% 30%, 92% 42%, 100% 36%, 100% 100%, 0 100%);
+}
+.scene-bayan::after {
+  content: ""; position: absolute;
+  left: 0; right: 0; bottom: 0; height: 30%;
+  background: linear-gradient(180deg, #5a1a08 0%, #2a0a04 100%);
+  clip-path: polygon(0 60%, 15% 50%, 28% 62%, 42% 48%, 58% 58%, 72% 46%, 86% 58%, 100% 50%, 100% 100%, 0 100%);
+}
+
+/* Simple silhouettes for decoration */
+.silhouette-camels {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 36px;
+  z-index: 2;
+}
+
+/* —————————————————————————————— Checklist / packing */
+.check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 40px;
+  margin-top: 14px;
+}
+.check-section-head {
+  grid-column: 1 / -1;
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0 6px;
+}
+.check-row {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.check-box {
+  width: 12px; height: 12px; border: 1px solid var(--ink);
+  flex: 0 0 auto;
+  transform: translateY(2px);
+}
+.check-row span { font-size: 10.5px; color: var(--ink-2); }
+
+/* Weather strip */
+.weather-strip {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  margin-top: 12px;
+}
+.w-month {
+  text-align: center;
+  padding: 10px 2px;
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.w-month.good { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--accent); }
+.w-month.ok   { background: color-mix(in oklab, var(--accent-soft) 40%, var(--paper)); color: var(--ink-2); border: 1px solid var(--rule); }
+.w-month.bad  { background: var(--paper); color: var(--ink-3); border: 1px solid var(--rule); opacity: 0.5; }
+
+/* —————————————————————————————— Phrase book */
+.phrases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin-top: 14px;
+}
+.phrase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.phrase-mn {
+  font-family: var(--ff-display);
+  font-size: 17px;
+  color: var(--ink);
+}
+.phrase-en {
+  font-family: var(--ff-body);
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+.phrase-say {
+  font-family: var(--ff-mono);
+  font-size: 9.5px;
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* —————————————————————————————— Etiquette */
+.etiq-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.etiq-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.etiq-num {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--accent-deep);
+  padding-top: 3px;
+}
+.etiq-body h4 {
+  font-family: var(--ff-display);
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.etiq-body p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 10.5px;
+}
+
+/* Dos / Don'ts columns */
+.dos-donts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 16px;
+}
+.dd-card {
+  padding: 16px;
+  border: 1px solid var(--rule);
+  background: color-mix(in oklab, var(--paper) 96%, var(--ink) 4%);
+}
+.dd-card h5 {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.dd-yes h5 { color: var(--accent-deep); }
+.dd-no h5  { color: #7a1a08; }
+.dd-card ul {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.dd-card li {
+  font-size: 10.5px;
+  color: var(--ink-2);
+  padding-left: 18px;
+  position: relative;
+}
+.dd-card li::before {
+  content: "+"; position: absolute; left: 0;
+  font-family: var(--ff-mono);
+  color: var(--accent);
+}
+.dd-no li::before { content: "×"; color: #7a1a08; }
+
+/* —————————————————————————————— Booking / QR */
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+.booking-card {
+  border: 1px solid var(--rule);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 14px;
+  background: color-mix(in oklab, var(--paper) 98%, var(--ink));
+}
+.booking-card h4 {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.booking-card p {
+  font-size: 10px;
+  color: var(--ink-2);
+  margin: 0 0 6px;
+}
+.booking-card .caps { color: var(--ink-3); }
+.qr {
+  width: 80px; height: 80px;
+  background:
+    linear-gradient(45deg, transparent 48%, var(--ink) 48% 52%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, var(--ink) 48% 52%, transparent 52%),
+    conic-gradient(from 0deg at 50% 50%, var(--ink) 0% 25%, transparent 25% 50%, var(--ink) 50% 75%, transparent 75% 100%);
+  background-size: 8px 8px, 8px 8px, 100% 100%;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  position: relative;
+  image-rendering: pixelated;
+}
+/* Better QR placeholder: use CSS pattern */
+.qr {
+  background:
+    radial-gradient(circle at 14% 14%, var(--ink) 0 12%, transparent 13%),
+    radial-gradient(circle at 86% 14%, var(--ink) 0 12%, transparent 13%),
+    radial-gradient(circle at 14% 86%, var(--ink) 0 12%, transparent 13%),
+    repeating-conic-gradient(from 0deg at 50% 50%, var(--ink) 0 25%, transparent 0 50%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 6px 6px;
+  border: 1px solid var(--ink);
+}
+
+/* —————————————————————————————— Back cover */
+.back {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0;
+}
+.back-inner {
+  padding: 60px 56px;
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+.back .eyebrow { color: color-mix(in oklab, var(--paper) 70%, transparent); }
+.back-quote {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 48px;
+  line-height: 1.05;
+  color: var(--paper);
+  max-width: 20ch;
+}
+.back-attrib {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--paper) 60%, transparent);
+  margin-top: 18px;
+}
+.back-scene {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse at 80% 20%, color-mix(in oklab, var(--accent) 50%, transparent) 0%, transparent 50%),
+    linear-gradient(180deg, #0f0a06 0%, #201812 100%);
+}
+.back-stars::before, .back-stars::after {
+  content: ""; position: absolute;
+  width: 2px; height: 2px; background: #fff; border-radius: 50%;
+  box-shadow:
+    40px 60px 0 #fff, 120px 30px 0 #fff8, 220px 80px 0 #fff, 300px 40px 0 #fff6,
+    380px 120px 0 #fff, 460px 60px 0 #fff9, 540px 100px 0 #fff, 620px 40px 0 #fff8,
+    100px 180px 0 #fff, 200px 220px 0 #fff7, 340px 200px 0 #fff, 480px 260px 0 #fff8,
+    600px 180px 0 #fff9, 720px 230px 0 #fff;
+  top: 40px; left: 40px;
+}
+
+/* —————————————————————————————— Tweaks panel */
+.tweaks {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  width: 280px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  font-family: var(--ff-mono);
+  z-index: 100;
+  transform: translateY(0);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.tweaks.hidden { transform: translateY(calc(100% + 30px)); opacity: 0; pointer-events: none; }
+.tweaks-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tweaks-close {
+  background: transparent; border: none; cursor: pointer;
+  font-size: 18px; line-height: 1; color: var(--ink-3);
+}
+.tweaks-body { padding: 14px; display: flex; flex-direction: column; gap: 16px; }
+.tweak-label {
+  font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3); display: block; margin-bottom: 8px;
+}
+.tweak-swatches { display: flex; gap: 8px; }
+.tweak-swatch {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer; position: relative;
+  background: var(--sw);
+}
+.tweak-swatch[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper) inset;
+}
+.tweak-segmented {
+  display: flex; border: 1px solid var(--rule); border-radius: 3px;
+  overflow: hidden;
+}
+.tweak-seg {
+  flex: 1;
+  padding: 8px 6px;
+  background: var(--paper);
+  border: none;
+  border-right: 1px solid var(--rule);
+  font-family: var(--ff-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.tweak-seg:last-child { border-right: none; }
+.tweak-seg[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* —————————————————————————————— Print */
+@media print {
+  body { padding: 0; background: white; }
+  .chrome, .tweaks { display: none !important; }
+  .book { max-width: none; gap: 0; }
+  .page {
+    box-shadow: none;
+    margin: 0 auto;
+    page-break-after: always;
+    break-after: page;
+  }
+  @page { size: A4 portrait; margin: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Chrome: toggle lang + print -->
+<header class="chrome" id="chrome">
+  <div class="chrome-inner">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <span class="brand-text" data-en="South Gobi Field Guide" data-mn="Өмнөговь — Аялалын гарын авлага"></span>
+    </div>
+    <div class="chrome-actions">
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button class="lang-btn" data-lang="mn" aria-pressed="true">MN</button>
+        <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="print-btn" onclick="window.print()" title="Print / Save as PDF">
+        <span data-en="Print" data-mn="Хэвлэх"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="book" class="book">
+  <!-- Pages injected here -->
+</main>
+
+<!-- Tweaks panel -->
+<aside id="tweaks" class="tweaks hidden" aria-hidden="true">
+  <div class="tweaks-head">
+    <span>Tweaks</span>
+    <button class="tweaks-close" id="tweaks-close" aria-label="Close">×</button>
+  </div>
+  <div class="tweaks-body">
+    <div class="tweak-group">
+      <label class="tweak-label">Palette</label>
+      <div class="tweak-swatches" id="tw-palette"></div>
+    </div>
+    <div class="tweak-group">
+      <label class="tweak-label">Typography</label>
+      <div class="tweak-segmented" id="tw-type"></div>
+    </div>
+    <div class="tweak-group">
+      <label class="tweak-label">Density</label>
+      <div class="tweak-segmented" id="tw-density"></div>
+    </div>
+    <div class="tweak-group">
+      <label class="tweak-label">Paper</label>
+      <div class="tweak-segmented" id="tw-paper"></div>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // Defaults, editable via host
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "palette": "sand",
+    "type": "editorial",
+    "density": "airy",
+    "paper": "ivory"
+  }/*EDITMODE-END*/;
+  window.__TWEAK_DEFAULTS = TWEAK_DEFAULTS;
+</script>
+<script>
+/* Bilingual content for South Gobi Field Guide */
+window.CONTENT = {
+  cover: {
+    eyebrow: { mn: "Аялалын гарын авлага · 3 хоног", en: "A Field Guide · Three Days" },
+    title_mn: "Өмнөговь",
+    title_en: "The South Gobi",
+    subtitle: {
+      mn: "Говийн цөлийн уужим, салхи, чимээгүй байдалд зориулсан",
+      en: "An illustrated route through dunes, canyons, and cliffs",
+    },
+    edition: { mn: "Хэвлэл № 1 · 2026", en: "Edition № 1 · 2026" },
+    route: { mn: "УБ → Далан­задгад → Өмнөговь", en: "UB → Dalanzadgad → The Gobi" },
+  },
+
+  welcome: {
+    title: { mn: "Говь хаашаа ч яарахгүй.", en: "The Gobi is in no hurry." },
+    lede: {
+      mn: "Энэ гарын авлага нь гурван өдрийн аяллыг дарааллан, очих газар бүрийн цагийн хуваарь, зөвлөмж, соёлын ёс зүй, хэрэгцээт хэллэгийг нэг дор эмхэтгэв.",
+      en: "A three-day itinerary: schedules for each site, practical tips, cultural etiquette, and just enough Mongolian to make friends.",
+    },
+    para: {
+      mn: "Өмнөговь бол Монголын хамгийн том, хамгийн халуун, хамгийн өргөн уужим аймаг. Дуут мэлхий элсэн манхан, Ёлын Амны мөсөн хавцал, Баянзагийн гал улаан хаданд гурван өдөрт хүрч болно — тэмээ, од, салхины аялгууг дахин дахин сонсон.",
+      en: "Mongolia's southernmost aimag is its largest, its hottest, and its quietest. In three days you can stand on singing dunes, walk through a canyon that holds ice into July, and watch the sun sink behind the cliffs where dinosaur eggs were first pulled from the earth.",
+    },
+    para2: {
+      mn: "Хот оршин суугчдад бол энэ бол нүүдэлчин өвөг дээдсийнхээ хөлд буцах аялал. Гадаадын жуулчдад бол өөр гараг руу богинохон зочлох нь.",
+      en: "If you live in Ulaanbaatar, consider this a short return to your grandparents' horizon. If you've come from further away — welcome to another planet.",
+    },
+    toc_label: { mn: "Агуулга", en: "Contents" },
+    toc: [
+      { num: "01", mn: "Говийг нэг харцаар", en: "The Gobi at a Glance", page: "04" },
+      { num: "02", mn: "Гурван хоногийн маршрут", en: "The Three-Day Route", page: "06" },
+      { num: "03", mn: "Өдөр 1 — Ёлын Ам", en: "Day 01 — Yolyn Am", page: "08" },
+      { num: "04", mn: "Өдөр 2 — Хонгорын Элс", en: "Day 02 — Khongoryn Els", page: "10" },
+      { num: "05", mn: "Өдөр 3 — Баянзаг", en: "Day 03 — Bayanzag", page: "12" },
+      { num: "06", mn: "Багаж хэрэгсэл ба цаг агаар", en: "Packing & Weather", page: "14" },
+      { num: "07", mn: "Соёл ба ёс зүй", en: "Culture & Etiquette", page: "16" },
+      { num: "08", mn: "Хоол ба хэллэг", en: "Food & Phrasebook", page: "18" },
+      { num: "09", mn: "Захиалга ба төсөв", en: "Booking & Budget", page: "20" },
+    ],
+  },
+
+  glance: {
+    eyebrow: { mn: "Нэгдүгээр бүлэг", en: "Chapter One" },
+    title: { mn: "Говийг нэг харцаар", en: "The Gobi at a Glance" },
+    stats: [
+      { val: "1,295,000", lbl: { mn: "км² · цөлийн нийт талбай", en: "km² · total desert area" } },
+      { val: "−40° / +45°C", lbl: { mn: "өвөл / зуны хэт температур", en: "winter / summer extremes" } },
+      { val: "540 km", lbl: { mn: "Улаанбаатараас Далан­задгад хүртэл", en: "Ulaanbaatar to Dalanzadgad" } },
+      { val: "33", lbl: { mn: "сая жилийн тооцоолсон эртний насан", en: "million years of fossil record" } },
+    ],
+    facts: [
+      {
+        h: { mn: "Хэзээ явах вэ", en: "When to go" },
+        p: {
+          mn: "6-р сарын дунд үеэс 9-р сарын эхээр хамгийн тохиромжтой. 7-р сар халуун ч орой сэрүүн, од хамгийн тод харагдана.",
+          en: "Mid-June to early September. July is hot by day but cool at night, and the stars are extraordinary.",
+        },
+      },
+      {
+        h: { mn: "Хэрхэн очих", en: "How to get there" },
+        p: {
+          mn: "Улаанбаатар — Далан­задгад хооронд өдөр бүр нислэг (1ц 20мин) эсвэл жолооч, машинтай хамт 2 өдрийн зам (1,050 км).",
+          en: "Daily 80-minute flight UB → Dalanzadgad, or a two-day overland drive with a guide and 4×4.",
+        },
+      },
+      {
+        h: { mn: "Хэлэх хэл", en: "Spoken here" },
+        p: {
+          mn: "Монгол хэл. Далан­задгад, жуулчны буудалд англиар зэрэгцүүлэн ойлголцож болно.",
+          en: "Mongolian. English works in Dalanzadgad and at most tourist ger camps — elsewhere, a phrasebook goes far.",
+        },
+      },
+      {
+        h: { mn: "Тооцоолол", en: "Good to know" },
+        p: {
+          mn: "Гар утасны сүлжээ тогтворгүй. Бэлэн мөнгө авч явах нь илүү найдвартай. Усаа өөрийн ёстой.",
+          en: "Mobile signal is patchy. Carry cash. Bring more water than you think you need.",
+        },
+      },
+    ],
+  },
+
+  route: {
+    eyebrow: { mn: "Хоёрдугаар бүлэг", en: "Chapter Two" },
+    title: { mn: "Гурван хоногийн маршрут", en: "The Three-Day Route" },
+    lede: {
+      mn: "Далан­задгад хотоос эхлэн цагийн зүүний эсрэг эргэлдэн, мөс, элс, хадны гурвалжин дундуур явна. Нийт ойролцоогоор 520 км нутгийн зам.",
+      en: "A counter-clockwise loop from Dalanzadgad through the three defining landscapes of the South Gobi — ice, sand, stone. Roughly 520 km of rough road.",
+    },
+    stops: [
+      { day: "01", mn: "Ёлын Ам · Мөсөн хавцал", en: "Yolyn Am · The Ice Canyon", km: "46 km", hrs: "1ц 30м" },
+      { day: "02", mn: "Хонгорын Элс · Дуут манхан", en: "Khongoryn Els · The Singing Dunes", km: "180 km", hrs: "4ц" },
+      { day: "03", mn: "Баянзаг · Гал улаан хад", en: "Bayanzag · The Flaming Cliffs", km: "160 km", hrs: "3ц 30м" },
+      { day: "↺", mn: "Далан­задгадад буцах", en: "Return to Dalanzadgad", km: "140 km", hrs: "3ц" },
+    ],
+  },
+
+  day1: {
+    num: "01",
+    date: { mn: "Нэгдүгээр өдөр", en: "Day One" },
+    title: { mn: "Ёлын Ам", en: "Yolyn Am" },
+    subtitle: { mn: "Говийн цөлд мөс хадгалсан нарийн хавцал", en: "A narrow canyon that cradles ice in a desert" },
+    meta: {
+      location: { mn: "Говь Гурван Сайхан Нацпарк", en: "Gurvan Saikhan National Park" },
+      distance: { mn: "46 км · 1ц 30м", en: "46 km · 1h 30m" },
+      elevation: { mn: "2,200 м", en: "2,200 m" },
+      season: { mn: "Мөс: 1–7 сар", en: "Ice: Jan–Jul" },
+    },
+    timeline: [
+      { t: "07:30", h: { mn: "Далан­задгадаас хөдлөх", en: "Depart Dalanzadgad" }, p: { mn: "Өглөөний цай, хоол, усаа аван хөдлөе. Зам сайн, асфальт төдий чимээ багатай.", en: "Coffee, breakfast, and a full water bottle. The paved road south is smooth and empty." } },
+      { t: "09:00", h: { mn: "Паркийн хаалга", en: "Park gate" }, p: { mn: "Нэвтрэх төлбөр 10,000₮ орчим. Жижиг музей, зурагт газрын зураг үзэх нь 15 минут.", en: "Entrance fee ≈ ₮10,000 / $3. Stop 15 minutes for the small museum and hand-drawn map." } },
+      { t: "09:30", h: { mn: "Хавцлын эхэнд алхаж эхлэх", en: "Start the canyon walk" }, p: { mn: "Эхний 2 км тэгш, ургамалтай. Ойр зайд пищуха (алтайн хархиус), үсэн буга харагдах магадлалтай.", en: "The first 2 km are flat and lush. Watch for pika, ibex on the ridge, and the occasional lammergeier." } },
+      { t: "11:00", h: { mn: "Мөсөн хэсэгт хүрэх", en: "Reach the ice floor" }, p: { mn: "Хавцал нарийсаж, нар тусахгүйн улмаас мөс зун дунд хүртэл хадгалагдана. Гулсамтгай.", en: "The walls close in; the sun never reaches the floor. Ice often lingers into July. Wear grippy soles." } },
+      { t: "12:30", h: { mn: "Буцаж гарч, үдийн хоол", en: "Return & lunch" }, p: { mn: "Голын эхэнд нутгийн хоолны газарт бууз, хуушуур.", en: "A local ger-canteen at the trailhead serves steamed buuz and fried khuushuur." } },
+      { t: "15:00", h: { mn: "Жижиг сайхан уулс", en: "Gurvan Saikhan overlook" }, p: { mn: "Машинаар өгсөж, намрын өнгөөр зурагдсан уулсыг харна.", en: "A short drive up to a ridge — three sacred peaks stacked one behind the next." } },
+      { t: "18:00", h: { mn: "Гэрт буух", en: "Arrive at ger camp" }, p: { mn: "Далан­задгадын баруун талын жуулчны бааз. Халуун ус, оройн хоол, модон ор.", en: "A traveler's ger camp west of Dalanzadgad — hot shower, dinner, wooden bed." } },
+    ],
+    tip: {
+      h: { mn: "Зөвлөмж", en: "Traveler's note" },
+      p: {
+        mn: "Хавцлаар алхахдаа нимгэн ус нэвчдэггүй гутал өмсөөрэй. Мөсөн хэсэгт жимст ус, хаднаас хамгаалдаг малгай хэрэглэнэ.",
+        en: "Wear light waterproof shoes — parts of the floor are a shallow stream. A sun hat is mandatory the moment you step back out.",
+      },
+    },
+  },
+
+  day2: {
+    num: "02",
+    date: { mn: "Хоёрдугаар өдөр", en: "Day Two" },
+    title: { mn: "Хонгорын Элс", en: "Khongoryn Els" },
+    subtitle: { mn: "180 километрийн өргөн, 300 метрийн өндөр дуулдаг элс", en: "180 kilometres of singing sand, three hundred metres tall" },
+    meta: {
+      location: { mn: "Сэврэй сум", en: "Sevrei soum" },
+      distance: { mn: "180 км · 4ц", en: "180 km · 4h" },
+      elevation: { mn: "1,200 м", en: "1,200 m" },
+      feature: { mn: "Монголын хамгийн өндөр манхан", en: "Mongolia's tallest dunes" },
+    },
+    timeline: [
+      { t: "07:00", h: { mn: "Эрт хөдлөх", en: "Early departure" }, p: { mn: "Өнөөдөр зам урт, түймэр халуунаас өмнө хөдлөх нь зүйтэй.", en: "A long driving day. Leave before the heat takes the horizon." } },
+      { t: "11:00", h: { mn: "Жижиг суурин зогсоол", en: "Roadside tea stop" }, p: { mn: "Нутгийн айлд сүүтэй цай, ааруул. Нөхөрлөл энд эхэлнэ.", en: "A roadside ger for salted milk tea and aaruul — dried curd. This is where friendships begin." } },
+      { t: "13:00", h: { mn: "Бааздаа хүрч, үдийн хоол", en: "Arrive at camp, lunch" }, p: { mn: "Элсний зүүн талын бааз. Амрах, цайх.", en: "Ger camp at the eastern edge of the dunes. Lunch and a siesta — the afternoon is too hot to climb." } },
+      { t: "16:30", h: { mn: "Тэмээнд унах", en: "Camel ride" }, p: { mn: "Хоёр бөхт тэмээтэй 1 цагийн явган аялал, нутгийн өрхийн удирдлага дор.", en: "One-hour ride on Bactrian camels, led by the herder family. Pay the family directly." } },
+      { t: "18:00", h: { mn: "Манханы орой руу", en: "Climb to the crest" }, p: { mn: "40 минут өгсөлт, хөл нугалах үеэр элс ёолно. Үүнийг нь 'дуут' гэдэг.", en: "A hard 40-minute climb. When the sand slides, it hums — a low, strange note. That's the 'singing'." } },
+      { t: "19:30", h: { mn: "Нар жаргах", en: "Sunset" }, p: { mn: "Манхан гурван өнгө нэг минутанд солино: алт, цус, улаан бор.", en: "The dunes shift through three colours in a minute: gold, blood, deep rust." } },
+      { t: "21:00", h: { mn: "Од харах", en: "Stargazing" }, p: { mn: "Ойр зуурын гэрэл огт үгүй. Сүүн зам огторгуйг хоёр хуваана.", en: "Zero light pollution. The Milky Way cuts the sky in half; satellites track overhead every few minutes." } },
+    ],
+    tip: {
+      h: { mn: "Зөвлөмж", en: "Traveler's note" },
+      p: {
+        mn: "Манхан өгсөхөд хөл дөрөө элсэнд живэнэ. Хөнгөн гутал, салхи таслах малгай, 1.5 литр ус зайлшгүй. Өвдөг ёслохын тулд уруудахдаа сонгон шигдэн давхиарай.",
+        en: "Climbing is two steps up, one back. Light shoes, a wind cap, and 1.5L of water minimum. Going down — just run. The dunes give way kindly.",
+      },
+    },
+  },
+
+  day3: {
+    num: "03",
+    date: { mn: "Гуравдугаар өдөр", en: "Day Three" },
+    title: { mn: "Баянзаг", en: "Bayanzag" },
+    subtitle: { mn: "Үлэг гүрвэлийн өндөг олдсон гал улаан хад", en: "The red cliffs where the first dinosaur eggs were unearthed" },
+    meta: {
+      location: { mn: "Булган сум", en: "Bulgan soum" },
+      distance: { mn: "160 км · 3ц 30м", en: "160 km · 3h 30m" },
+      elevation: { mn: "1,480 м", en: "1,480 m" },
+      discovery: { mn: "1923 онд үлэг гүрвэлийн өндөг", en: "Dinosaur eggs found 1923" },
+    },
+    timeline: [
+      { t: "08:00", h: { mn: "Манханаас хөдлөх", en: "Leave the dunes" }, p: { mn: "Өглөөний цайг дунд дээр, тэмээтэй хамт.", en: "Breakfast on the sand, then a slow, quiet leave-taking from the camels." } },
+      { t: "12:00", h: { mn: "Саксаул ойгоор нэвтрэх", en: "Through the saxaul forest" }, p: { mn: "Баянзагийн ойролцоо тэмээний тэжээл — саксаул мод олон зуун жил амьдарна.", en: "The approach winds through saxaul — a shrub-tree that lives for centuries and is the only food some camels know." } },
+      { t: "13:00", h: { mn: "Үдийн хоол, шинжлэх ухааны төв", en: "Lunch & interpretive centre" }, p: { mn: "Үлэг гүрвэлийн чулуужсан яс, зураг, түүхийг үзэх.", en: "A small museum with casts of protoceratops skulls and velociraptor claws — the originals are in UB." } },
+      { t: "15:00", h: { mn: "Хадны дагуу алхах", en: "Walk the cliff edge" }, p: { mn: "Улаан хад нар тусах тусам өөр өнгөтэй: ягаан, улбар, цусан улаан.", en: "The cliffs change colour as the afternoon lengthens — pink, ember, coal-ember." } },
+      { t: "17:30", h: { mn: "'Галт хад' цэг", en: "'The Flaming Cliffs'" }, p: { mn: "Рой Чэпмэн Эндрюс 1923 онд энэ хадыг нэрлэжээ. Нар жаргах цаг — 30 минутын өмнө ир.", en: "Named by Roy Chapman Andrews in 1923. Arrive 30 minutes before sunset — the name earns itself." } },
+      { t: "19:00", h: { mn: "Далан­задгадад буцах", en: "Return to Dalanzadgad" }, p: { mn: "2 цагийн зам. Сүүлчийн цайгаа зам дээр уух.", en: "Two hours back to town. The last thermos of tea is often the best one." } },
+      { t: "21:00", h: { mn: "Оройн хоол, амрах", en: "Dinner and rest" }, p: { mn: "Нутгийн хоолны газарт — цуйван, боодог, эсвэл зүгээр сүүтэй цай, талх.", en: "Town restaurant: tsuivan, a shared boodog if your guide arranged it — or just bread, tea, silence." } },
+    ],
+    tip: {
+      h: { mn: "Зөвлөмж", en: "Traveler's note" },
+      p: {
+        mn: "Чулуужсан яс олох сэтгэл татам боловч авч явахыг хориглоно. Фото зургаар харья — хадыг үлдсэн үеийнхэндээ үлдээе.",
+        en: "Please leave what you find. Taking fossils — even a fragment — is illegal and strips the site for everyone who comes after you.",
+      },
+    },
+  },
+
+  packing: {
+    eyebrow: { mn: "Бүлэг 6", en: "Chapter Six" },
+    title: { mn: "Багаж хэрэгсэл ба цаг агаар", en: "Packing & Weather" },
+    lede: {
+      mn: "Говь өдрийн халуун, шөнийн хүйтэн. Ганц өдөрт зун, өвөл хоёулаа ирж болно.",
+      en: "The Gobi is hot by day and cold by night. You are packing for two seasons in a single afternoon.",
+    },
+    sections: [
+      {
+        h: { mn: "Хувцас", en: "Clothing" },
+        items: [
+          { mn: "Хөнгөн, урт ханцуйтай цамц (нарнаас хамгаалах)", en: "Light long-sleeve shirts (sun protection)" },
+          { mn: "Урт өмд, хөнгөн материал", en: "Long trousers, breathable" },
+          { mn: "Дулаан давхар — орой +5°C хүртэл", en: "Warm mid-layer — nights drop near +5°C" },
+          { mn: "Салхи таслах хөнгөн куртка", en: "Windproof shell jacket" },
+          { mn: "Өргөн ирмэгтэй малгай", en: "Wide-brim sun hat" },
+          { mn: "Наранцайвар шил", en: "UV sunglasses" },
+          { mn: "Явган, ус нэвчдэггүй гутал", en: "Waterproof walking shoes" },
+          { mn: "Өглөө оройн дулаан оймс", en: "Wool socks for evenings" },
+        ],
+      },
+      {
+        h: { mn: "Ариун цэвэр ба эрүүл мэнд", en: "Health & hygiene" },
+        items: [
+          { mn: "50+ SPF нартай крем", en: "SPF 50+ sunscreen" },
+          { mn: "Уруулын тос", en: "Lip balm with UV block" },
+          { mn: "Чийг сэргээгч тос", en: "Moisturiser — the air is very dry" },
+          { mn: "Нойрны маск, чихний таглаа", en: "Sleep mask, ear plugs" },
+          { mn: "Чийгтэй алчуур", en: "Wet wipes — water is precious" },
+          { mn: "Энгийн эмийн сан (их толгой, гүйлгээ)", en: "Basics: painkillers, upset-stomach meds" },
+        ],
+      },
+      {
+        h: { mn: "Техник", en: "Electronics" },
+        items: [
+          { mn: "Портатив цэнэглэгч (шөнийн нийлбэр 20,000 мАч)", en: "Power bank — 20,000 mAh is right" },
+          { mn: "Машины цэнэглэгч (USB-C)", en: "Car-charger adapter (USB-C)" },
+          { mn: "Камер / нар таслах шүүлтүүр", en: "Camera, polariser filter" },
+          { mn: "Гарын чийдэн, нөөц зайтай", en: "Headlamp + spare batteries" },
+        ],
+      },
+      {
+        h: { mn: "Бичиг баримт ба бусад", en: "Paper & etcetera" },
+        items: [
+          { mn: "Бэлэн мөнгө — ₮ ба $ зэрэгцүүлж", en: "Cash — mix of Tögrög and US dollars" },
+          { mn: "Хувийн баримт бичгийн хуулбар", en: "Photocopy of passport & visa" },
+          { mn: "Жижиг бэлэг (хүүхдэд дэвтэр, бал)", en: "Small gifts — notebooks, pens for children" },
+          { mn: "Сэтгэлгүй байх чадвар", en: "A tolerance for long silences" },
+        ],
+      },
+    ],
+    weather: [
+      { m: { mn: "1", en: "Jan" }, g: "bad" }, { m: { mn: "2", en: "Feb" }, g: "bad" },
+      { m: { mn: "3", en: "3" }, g: "bad" }, { m: { mn: "4", en: "Apr" }, g: "ok" },
+      { m: { mn: "5", en: "May" }, g: "ok" }, { m: { mn: "6", en: "Jun" }, g: "good" },
+      { m: { mn: "7", en: "Jul" }, g: "good" }, { m: { mn: "8", en: "Aug" }, g: "good" },
+      { m: { mn: "9", en: "Sep" }, g: "good" }, { m: { mn: "10", en: "Oct" }, g: "ok" },
+      { m: { mn: "11", en: "Nov" }, g: "bad" }, { m: { mn: "12", en: "Dec" }, g: "bad" },
+    ],
+  },
+
+  etiquette: {
+    eyebrow: { mn: "Бүлэг 7", en: "Chapter Seven" },
+    title: { mn: "Соёл ба гэрийн ёс зүй", en: "Culture & the Ger" },
+    lede: {
+      mn: "Нүүдэлчний гэрт зочлохдоо ёс жаяг нь жижиг боловч гүн. Эдгээр нь зочинд ч эзэнд ч аюулгүй байх, хэдэн зуун жилийн нэрсэн зан заншил.",
+      en: "Visiting a nomad ger is quiet, direct, and layered with small customs. These rules aren't superstition — they're how a one-room home stays habitable for a family of six.",
+    },
+    rules: [
+      { h: { mn: "Босгыг гишгэхгүй", en: "Don't step on the threshold" }, p: { mn: "Гэрийн хаалганы модон босго гэр бүлийн хамгаалагч. Алхаж гарахдаа алхам чинь өргөгдөнө.", en: "The wooden doorstep is treated as the family's guardian. Step over it, never on it." } },
+      { h: { mn: "Баруун гар талд эрэгтэй, зүүн талд эмэгтэй", en: "Men sit right, women sit left" }, p: { mn: "Гэрт ордогийн зэргээр — эрэгтэй зочин баруун, эмэгтэй зүүн талд суух уламжлалтай.", en: "Traditional seating: men on the (west) right of the door, women on the left. Guides ease the rule for foreigners, but it's a gentle signal of respect." } },
+      { h: { mn: "Цайг хоёр гараар хүлээн авах", en: "Accept tea with both hands" }, p: { mn: "Эсвэл баруун гараараа авч, зүүн гараараа баруун тохойг дэмжинэ. Татгалзах нь зөвшөөрөгдөхгүй.", en: "Or with the right hand, supporting the right elbow with the left. Taking even one sip is enough — refusing outright is rude." } },
+      { h: { mn: "Галыг хүндэтгэх", en: "Respect the fire" }, p: { mn: "Зууханд хог, ус, сэг зэрэг юм хийхгүй. Зуухыг давж, харж, алхаж болохгүй.", en: "Never put water, waste, or sharp objects into the stove. Do not step over it or pass items across its mouth." } },
+      { h: { mn: "Ажилладаг нохойд хүрэхгүй", en: "Don't touch working dogs" }, p: { mn: "Говийн нохойнууд малчинд туслах — тэд чинь зочин биш, ажилчин. Хол зайд үлдээрэй.", en: "Herder dogs are workers, not pets. Keep distance, let the family greet them first, and you will both be fine." } },
+      { h: { mn: "Бэлэг өгөх", en: "Small gifts" }, p: { mn: "Хүүхдэд дэвтэр, үзэг; эзэнд хот төвийн гурил, элсэн чихэр эсвэл цай.", en: "Notebooks and pens for kids; flour, sugar, or a brick of tea for adults. Not money, not clothes." } },
+    ],
+    dos: [
+      { mn: "Хаалгаар орж ирэнгүүтээ 'Сайн байна уу' гэж мэнд", en: "Say 'Sain bainuu' as you cross the threshold" },
+      { mn: "Эзнээс зөвшөөрөл авч зураг авах", en: "Always ask before photographing people" },
+      { mn: "Айрагны аягыг заавал амсах", en: "Taste the airag (fermented mare's milk) — even a sip" },
+      { mn: "Оройн хоолны дараа удаан цай ууж яриа хийх", en: "Stay for tea after dinner; conversation is slow" },
+    ],
+    donts: [
+      { mn: "Гэрийн баганад түшиж, халтирч гишгэхгүй", en: "Don't lean on or step on the ger's central columns" },
+      { mn: "Ямар нэг зүйлийг зүүн гараар дамжуулахгүй", en: "Don't pass objects with the left hand only" },
+      { mn: "Хониных руу бусармаг сэтгэлгүй заахгүй", en: "Don't point your feet at the altar or at elders" },
+      { mn: "Талхыг эргэж хийхгүй, дэвсгэрт хаяхгүй", en: "Don't flip bread upside down or drop it on the ground" },
+    ],
+  },
+
+  food: {
+    eyebrow: { mn: "Бүлэг 8", en: "Chapter Eight" },
+    title: { mn: "Хоол ба хэллэг", en: "Food & a Few Words" },
+    foodLede: {
+      mn: "Говийн хоол нь мах, сүү, гурил — үндсэндээ гурван орц. Гэсэн ч ид засаад идэхэд өөрийн гэсэн амттай.",
+      en: "Gobi cooking has three ingredients: meat, milk, flour. That constraint is the reason it's so good.",
+    },
+    dishes: [
+      { mn: "Бууз", en: "Buuz · steamed mutton dumplings", p: { mn: "Уурын буузнаас эхлэх нь заншил.", en: "The national starter. Ten is a serving." } },
+      { mn: "Хуушуур", en: "Khuushuur · fried meat pockets", p: { mn: "Наадмын хоол. Гадуур хурц, дотор шүүс.", en: "A fried half-moon — crisp outside, a puddle of broth inside." } },
+      { mn: "Цуйван", en: "Tsuivan · hand-cut noodles", p: { mn: "Гал дээр хуурсан нарийн гурил, мах, ногоо.", en: "Pan-fried noodles with mutton and whatever vegetable made the trip." } },
+      { mn: "Сүүтэй цай", en: "Süütei tsai · salty milk tea", p: { mn: "Говийн өглөө, үд, орой. Гурван шүүрэлт.", en: "The drink of the day — and the night. Slightly salted. It grows on you fast." } },
+      { mn: "Ааруул", en: "Aaruul · dried curd", p: { mn: "Чулуу шиг хатуу, аажмаар нимгэн амтат.", en: "Sun-dried curd that resembles stone. Let it soften on the tongue — don't bite." } },
+      { mn: "Айраг", en: "Airag · fermented mare's milk", p: { mn: "Газар бүрт амт өөр. Зочинд хэзээд нэг аяга санал болгоно.", en: "Mildly alcoholic, slightly fizzy, regional. A bowl will be offered; a sip honours the offer." } },
+    ],
+    phrasesLede: {
+      mn: "Гарын авлагаас арван хэллэг мэдэж явахад хангалттай.",
+      en: "Ten phrases carry you remarkably far.",
+    },
+    phrases: [
+      { mn: "Сайн байна уу", en: "Hello / how are you", say: "sain bain-oo" },
+      { mn: "Баярлалаа", en: "Thank you", say: "bay-ar-la-laa" },
+      { mn: "Тийм / Үгүй", en: "Yes / No", say: "teem / oo-gooee" },
+      { mn: "Уучлаарай", en: "Excuse me", say: "ooch-laa-rai" },
+      { mn: "Үнэ хэд вэ?", en: "How much is it?", say: "oon hed ve?" },
+      { mn: "Энэ юу вэ?", en: "What is this?", say: "en yoo ve?" },
+      { mn: "Би ойлгохгүй байна", en: "I don't understand", say: "bee oil-goh-gui bain" },
+      { mn: "Ус, гуйя", en: "Water, please", say: "oos, goo-ya" },
+      { mn: "Амттай байна", en: "Delicious", say: "amt-tai bain" },
+      { mn: "Баяртай", en: "Goodbye", say: "bay-ar-tai" },
+    ],
+  },
+
+  booking: {
+    eyebrow: { mn: "Бүлэг 9", en: "Chapter Nine" },
+    title: { mn: "Захиалга ба төсөв", en: "Booking & Budget" },
+    lede: {
+      mn: "Гурван өдрийн аяллын дундаж зардал — жолооч, гэр бааз, хоол багтсанаар хүн тус бүр 350–550$.",
+      en: "A reasonable three-day package — driver, ger camps, meals included — runs USD 350–550 per person.",
+    },
+    budget: [
+      { lbl: { mn: "Нислэг УБ–Далан­задгад", en: "Flight UB → Dalanzadgad" }, val: "$140–180" },
+      { lbl: { mn: "Жолооч + машин (3 хоног)", en: "Driver + 4×4 (3 days)" }, val: "$240–300" },
+      { lbl: { mn: "Гэр бааз (2 шөнө)", en: "Ger camp (2 nights)" }, val: "$70–120" },
+      { lbl: { mn: "Паркийн хураамж", en: "Park fees" }, val: "$10–15" },
+      { lbl: { mn: "Хоол · үдийн / оройн", en: "Meals · lunch + dinner" }, val: "$8–15 / meal" },
+      { lbl: { mn: "Тэмээ / морины түрээс", en: "Camel / horse ride" }, val: "$10–20" },
+    ],
+    cards: [
+      { h: { mn: "Нислэг", en: "Domestic flight" }, p: { mn: "Hunnu Air, Aero Mongolia. Өдөр бүр 1-2 удаа.", en: "Hunnu Air, Aero Mongolia. 1–2 daily flights." }, caps: { mn: "Захиалах", en: "Book →" } },
+      { h: { mn: "Жолооч ба гид", en: "Driver & guide" }, p: { mn: "Зохистой аялалын агентлагаар. Англи хэлтэй.", en: "Through a licensed agency. English-speaking guide." }, caps: { mn: "Холбоо барих", en: "Enquire →" } },
+      { h: { mn: "Гэр бааз", en: "Ger camps" }, p: { mn: "Далан­задгад, Хонгор, Ёлын Амд сонголт олон.", en: "Choices at Dalanzadgad, Khongor, and Yolyn Am." }, caps: { mn: "Зочид буудал", en: "Reserve →" } },
+      { h: { mn: "Аюулгүй байдал", en: "Emergency & safety" }, p: { mn: "Орон нутгийн эмнэлэг Далан­задгад хотод. Тусламж: 103", en: "Hospital in Dalanzadgad. Emergency: 103" }, caps: { mn: "Мэдээлэл", en: "Info →" } },
+    ],
+  },
+
+  back: {
+    quote: {
+      mn: "«Говь нам гүм биш. Чи л чимээгүй болохын үед л түүнийг сонсоно.»",
+      en: "\"The Gobi is not silent. It gets loud the moment you stop talking.\"",
+    },
+    attrib: { mn: "Нүүдэлчин өвгөн, Сэврэй сум, 2024 он", en: "An elder herder, Sevrei soum, 2024" },
+    foot: { mn: "Сайхан аялаарай · Өмнөговь", en: "Safe travels · The South Gobi" },
+  },
+};
+
+</script>
+<script>
+/* Page builders — renders HTML for every page in the booklet */
+
+function t(obj, lang) {
+  if (!obj) return "";
+  if (typeof obj === "string") return obj;
+  return obj[lang] ?? obj.en ?? obj.mn ?? "";
+}
+
+function el(tag, attrs = {}, children = []) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k === "dataset") Object.assign(e.dataset, v);
+    else if (k === "html") e.innerHTML = v;
+    else if (v !== undefined && v !== null) e.setAttribute(k, v);
+  }
+  if (!Array.isArray(children)) children = [children];
+  for (const c of children) {
+    if (c == null || c === false) continue;
+    if (typeof c === "string") e.appendChild(document.createTextNode(c));
+    else e.appendChild(c);
+  }
+  return e;
+}
+
+// Bilingual text node — uses data attrs that CSS / JS swap
+function bi(obj, tag = "span", cls = "") {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (typeof obj === "string") {
+    node.textContent = obj;
+  } else {
+    node.setAttribute("data-mn", obj.mn || "");
+    node.setAttribute("data-en", obj.en || "");
+    node.textContent = obj.mn || obj.en || "";
+  }
+  return node;
+}
+
+function runner(left, right) {
+  return `
+    <div class="runner top">
+      <span>${left}</span>
+      <span>${right}</span>
+    </div>
+  `;
+}
+function footer(folio, label) {
+  return `
+    <div class="runner bot">
+      <span>${label}</span>
+      <span class="folio">${folio}</span>
+    </div>
+  `;
+}
+
+// —————————————————————————————— Cover (p.1)
+function pageCover(c) {
+  return `
+    <section class="page cover" data-bleed="true">
+      <div class="cover-scene">
+        <div class="cover-sky"></div>
+        <div class="cover-sun"></div>
+        <div class="cover-dunes">
+          <div class="dune dune-a"></div>
+          <div class="dune dune-b"></div>
+          <div class="dune dune-c"></div>
+        </div>
+        <div class="cover-grain"></div>
+      </div>
+      <div class="cover-content">
+        <div class="cover-top">
+          <div class="cover-title-block">
+            <div class="eyebrow" data-mn="${c.eyebrow.mn}" data-en="${c.eyebrow.en}">${c.eyebrow.mn}</div>
+            <div class="cover-mongolian" data-mn="${c.title_mn}" data-en="${c.title_en}">${c.title_mn}</div>
+          </div>
+          <div class="cover-meta" data-mn="${c.route.mn}" data-en="${c.route.en}">${c.route.mn}</div>
+        </div>
+        <div class="cover-foot">
+          <div class="cover-english" data-mn="${c.subtitle.mn}" data-en="${c.subtitle.en}">${c.subtitle.mn}</div>
+          <div class="cover-edition" data-mn="${c.edition.mn}" data-en="${c.edition.en}">${c.edition.mn}</div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+// —————————————————————————————— Welcome + TOC (p.2-3 combined as single page)
+function pageWelcome(w) {
+  const tocRows = w.toc.map(row => `
+    <div class="toc-row">
+      <span class="toc-num">${row.num}</span>
+      <span class="toc-title" data-mn="${row.mn}" data-en="${row.en}">${row.mn}</span>
+      <span class="toc-page">${row.page}</span>
+    </div>
+  `).join("");
+
+  return `
+    <section class="page">
+      ${runner(
+        `<span data-mn="Өмнөговь" data-en="South Gobi">Өмнөговь</span>`,
+        `<span data-mn="Нээлт" data-en="Welcome">Нээлт</span>`
+      )}
+      <div class="welcome-grid">
+        <div>
+          <div class="eyebrow" data-mn="Эхлэл" data-en="Foreword">Эхлэл</div>
+          <h1 class="welcome-title" data-mn="${w.title.mn}" data-en="${w.title.en}">${w.title.mn}</h1>
+          <p class="welcome-lede" data-mn="${w.lede.mn}" data-en="${w.lede.en}">${w.lede.mn}</p>
+          <div class="welcome-body" style="margin-top:26px;">
+            <p data-mn="${w.para.mn}" data-en="${w.para.en}">${w.para.mn}</p>
+            <p data-mn="${w.para2.mn}" data-en="${w.para2.en}">${w.para2.mn}</p>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" data-mn="${w.toc_label.mn}" data-en="${w.toc_label.en}">${w.toc_label.mn}</div>
+          <div class="toc" style="margin-top:18px;">${tocRows}</div>
+        </div>
+      </div>
+      ${footer(`02`, `<span data-mn="Нээлт ба агуулга" data-en="Welcome & Contents">Нээлт ба агуулга</span>`)}
+    </section>
+  `;
+}
+
+// —————————————————————————————— At a glance
+function pageGlance(g) {
+  const stats = g.stats.map(s => `
+    <div class="bigstat">
+      <div class="bigstat-val">${s.val}</div>
+      <div class="bigstat-lbl" data-mn="${s.lbl.mn}" data-en="${s.lbl.en}">${s.lbl.mn}</div>
+    </div>
+  `).join("");
+
+  const facts = g.facts.map(f => `
+    <div style="padding:16px 0; border-top:1px solid var(--rule);">
+      <h4 style="font-family:var(--ff-display); font-size:18px; color:var(--ink); margin-bottom:6px;" data-mn="${f.h.mn}" data-en="${f.h.en}">${f.h.mn}</h4>
+      <p style="margin:0; color:var(--ink-2); font-size:10.5px; line-height:1.5;" data-mn="${f.p.mn}" data-en="${f.p.en}">${f.p.mn}</p>
+    </div>
+  `).join("");
+
+  return `
+    <section class="page">
+      ${runner(
+        `<span data-mn="Өмнөговь" data-en="South Gobi">Өмнөговь</span>`,
+        `<span data-mn="${g.title.mn}" data-en="${g.title.en}">${g.title.mn}</span>`
+      )}
+      <div style="display:flex; flex-direction:column; gap:30px; flex:1; margin-top:30px;">
+        <div>
+          <div class="eyebrow" data-mn="${g.eyebrow.mn}" data-en="${g.eyebrow.en}">${g.eyebrow.mn}</div>
+          <h1 class="display" style="font-size:64px; margin-top:10px;" data-mn="${g.title.mn}" data-en="${g.title.en}">${g.title.mn}</h1>
+        </div>
+        <div class="cols-2" style="align-items:start;">
+          <div>
+            <div class="eyebrow" data-mn="Баримт" data-en="Facts">Баримт</div>
+            <div style="margin-top:12px;">${stats}</div>
+          </div>
+          <div>
+            <div class="eyebrow" data-mn="Мэдэх ёстой" data-en="Good to know">Мэдэх ёстой</div>
+            <div style="margin-top:12px;">${facts}</div>
+          </div>
+        </div>
+      </div>
+      ${footer(`04`, `<span data-mn="Бүлэг 01 · Нэг харцаар" data-en="Chapter 01 · At a glance">Бүлэг 01 · Нэг харцаар</span>`)}
+    </section>
+  `;
+}
+
+// —————————————————————————————— Route map
+function mapSVG() {
+  // Stylized route: Dalanzadgad (start/end), Yolyn Am, Khongoryn Els, Bayanzag
+  return `
+    <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="sand" patternUnits="userSpaceOnUse" width="12" height="12">
+          <path d="M0 6 Q3 3 6 6 T 12 6" stroke="currentColor" stroke-opacity="0.12" fill="none"/>
+        </pattern>
+      </defs>
+
+      <!-- Background washes: dunes, steppe, mountains -->
+      <rect x="0" y="0" width="600" height="360" fill="var(--paper)"/>
+      <path d="M0 200 Q150 150 300 180 T 600 170 L 600 360 L 0 360 Z"
+            fill="url(#sand)" stroke="none" style="color: var(--accent);"/>
+      <path d="M0 260 Q120 230 260 250 T 600 240 L 600 360 L 0 360 Z"
+            fill="var(--accent-soft)" opacity="0.5"/>
+
+      <!-- Mountain strokes -->
+      <path d="M50 120 L 90 80 L 130 110 L 170 70 L 210 100 L 250 85"
+            stroke="var(--ink)" stroke-width="1" fill="none"/>
+      <path d="M420 100 L 460 70 L 500 100 L 540 80"
+            stroke="var(--ink)" stroke-width="1" fill="none"/>
+
+      <!-- Route path: dashed -->
+      <path d="M 130 280 C 160 230, 180 200, 220 195
+               C 280 185, 330 220, 400 180
+               C 450 150, 490 170, 520 200
+               C 510 240, 440 260, 360 280
+               C 280 295, 200 310, 130 280 Z"
+            stroke="var(--ink)" stroke-width="1.5" fill="none"
+            stroke-dasharray="5 4" stroke-linecap="round"/>
+
+      <!-- Stops -->
+      <g font-family="var(--ff-mono)" font-size="9" fill="var(--ink)">
+
+        <!-- Dalanzadgad -->
+        <circle cx="130" cy="280" r="6" fill="var(--ink)"/>
+        <circle cx="130" cy="280" r="12" fill="none" stroke="var(--ink)" stroke-width="0.5"/>
+        <text x="130" y="305" text-anchor="middle" letter-spacing="1.2">DALANZADGAD</text>
+        <text x="130" y="318" text-anchor="middle" fill="var(--ink-3)" font-size="8" letter-spacing="1.2">START · END</text>
+
+        <!-- Yolyn Am -->
+        <circle cx="220" cy="195" r="5" fill="var(--accent)"/>
+        <text x="220" y="180" text-anchor="middle" letter-spacing="1.2" font-weight="500">01 · YOLYN AM</text>
+        <text x="220" y="168" text-anchor="middle" fill="var(--ink-3)" font-size="8" letter-spacing="1.2">ICE CANYON</text>
+
+        <!-- Khongoryn Els -->
+        <circle cx="400" cy="180" r="5" fill="var(--accent)"/>
+        <text x="400" y="165" text-anchor="middle" letter-spacing="1.2" font-weight="500">02 · KHONGORYN ELS</text>
+        <text x="400" y="153" text-anchor="middle" fill="var(--ink-3)" font-size="8" letter-spacing="1.2">SINGING DUNES</text>
+
+        <!-- Bayanzag -->
+        <circle cx="520" cy="200" r="5" fill="var(--accent)"/>
+        <text x="520" y="225" text-anchor="start" letter-spacing="1.2" font-weight="500" transform="translate(-40,0)">03 · BAYANZAG</text>
+        <text x="520" y="238" text-anchor="start" fill="var(--ink-3)" font-size="8" letter-spacing="1.2" transform="translate(-40,0)">FLAMING CLIFFS</text>
+      </g>
+
+      <!-- Compass -->
+      <g transform="translate(545, 40)">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="var(--ink)" stroke-width="0.75"/>
+        <path d="M 0 -18 L 4 0 L 0 18 L -4 0 Z" fill="var(--ink)"/>
+        <text x="0" y="-26" text-anchor="middle" font-family="var(--ff-mono)" font-size="8" fill="var(--ink)" letter-spacing="1.2">N</text>
+      </g>
+
+      <!-- Scale -->
+      <g transform="translate(40, 330)" font-family="var(--ff-mono)" font-size="8" fill="var(--ink-3)">
+        <rect x="0" y="0" width="60" height="3" fill="var(--ink)"/>
+        <rect x="0" y="0" width="20" height="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="0.5"/>
+        <text x="0" y="-5" letter-spacing="1.2">0</text>
+        <text x="60" y="-5" text-anchor="end" letter-spacing="1.2">100 KM</text>
+      </g>
+    </svg>
+  `;
+}
+
+function pageRoute(r) {
+  const stops = r.stops.map(s => `
+    <div style="display:grid; grid-template-columns:50px 1fr auto auto; gap:14px; padding:14px 0; border-top:1px solid var(--rule); align-items:baseline;">
+      <div style="font-family:var(--ff-display); font-size:28px; font-style:italic; color:var(--accent-deep);">${s.day}</div>
+      <div style="font-family:var(--ff-display); font-size:17px; color:var(--ink);" data-mn="${s.mn}" data-en="${s.en}">${s.mn}</div>
+      <div style="font-family:var(--ff-mono); font-size:10px; color:var(--ink-3); letter-spacing:0.1em;">${s.km}</div>
+      <div style="font-family:var(--ff-mono); font-size:10px; color:var(--ink-3); letter-spacing:0.1em;">${s.hrs}</div>
+    </div>
+  `).join("");
+
+  return `
+    <section class="page">
+      ${runner(
+        `<span data-mn="Өмнөговь" data-en="South Gobi">Өмнөговь</span>`,
+        `<span data-mn="${r.title.mn}" data-en="${r.title.en}">${r.title.mn}</span>`
+      )}
+      <div style="display:flex; flex-direction:column; gap:24px; flex:1; margin-top:30px;">
+        <div>
+          <div class="eyebrow" data-mn="${r.eyebrow.mn}" data-en="${r.eyebrow.en}">${r.eyebrow.mn}</div>
+          <h1 class="display" style="font-size:56px; margin-top:10px;" data-mn="${r.title.mn}" data-en="${r.title.en}">${r.title.mn}</h1>
+          <p style="font-family:var(--ff-display); font-size:18px; line-height:1.45; color:var(--ink-2); margin-top:10px; max-width:60ch;" data-mn="${r.lede.mn}" data-en="${r.lede.en}">${r.lede.mn}</p>
+        </div>
+        <div class="map-card" style="flex:1;">
+          <div class="map-svg-wrap">${mapSVG()}</div>
+          <hr class="rule" />
+          <div class="map-legend">
+            <span><span class="legend-line"></span><span data-mn="Аяллын маршрут" data-en="Route">Аяллын маршрут</span></span>
+            <span><span class="legend-dot"></span><span data-mn="Зогсоол" data-en="Stop">Зогсоол</span></span>
+            <span style="margin-left:auto;" data-mn="Нийт 520 км · 3 хоног" data-en="Total 520 km · 3 days">Нийт 520 км · 3 хоног</span>
+          </div>
+        </div>
+        <div>${stops}</div>
+      </div>
+      ${footer(`06`, `<span data-mn="Бүлэг 02 · Маршрут" data-en="Chapter 02 · The Route">Бүлэг 02 · Маршрут</span>`)}
+    </section>
+  `;
+}
+
+// —————————————————————————————— Day page (reusable)
+function pageDay(d, folio, sceneClass, sceneLabel) {
+  const metaRows = Object.entries(d.meta).map(([k, v]) => `
+    <div>
+      <dt data-mn="${metaKey(k, 'mn')}" data-en="${metaKey(k, 'en')}">${metaKey(k, 'mn')}</dt>
+      <dd data-mn="${v.mn}" data-en="${v.en}">${v.mn}</dd>
+    </div>
+  `).join("");
+
+  const timeline = d.timeline.map(row => `
+    <div class="tl-row">
+      <div class="tl-time">${row.t}</div>
+      <div class="tl-body">
+        <h4 data-mn="${row.h.mn}" data-en="${row.h.en}">${row.h.mn}</h4>
+        <p data-mn="${row.p.mn}" data-en="${row.p.en}">${row.p.mn}</p>
+      </div>
+    </div>
+  `).join("");
+
+  return `
+    <section class="page">
+      <div class="day-hero">
+        <div class="scene ${sceneClass}">
+          ${sceneClass === "scene-khong" ? '<div class="sun"></div>' : ""}
+          <div class="scene-label">${sceneLabel}</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div>
+          <div class="eyebrow" data-mn="${d.date.mn}" data-en="${d.date.en}">${d.date.mn}</div>
+          <div class="day-number">${d.num}</div>
+          <h1 class="day-title" data-mn="${d.title.mn}" data-en="${d.title.en}">${d.title.mn}</h1>
+          <div class="day-subtitle" data-mn="${d.subtitle.mn}" data-en="${d.subtitle.en}">${d.subtitle.mn}</div>
+          <dl class="day-meta">${metaRows}</dl>
+          <div class="callout">
+            <span class="eyebrow" data-mn="${d.tip.h.mn}" data-en="${d.tip.h.en}">${d.tip.h.mn}</span>
+            <p data-mn="${d.tip.p.mn}" data-en="${d.tip.p.en}">${d.tip.p.mn}</p>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" data-mn="Өдрийн хуваарь" data-en="Schedule">Өдрийн хуваарь</div>
+          <div class="timeline" style="margin-top:12px;">${timeline}</div>
+        </div>
+      </div>
+      ${footer(folio, `<span data-mn="Өдөр ${d.num}" data-en="Day ${d.num}">Өдөр ${d.num}</span>`)}
+    </section>
+  `;
+}
+
+function metaKey(k, lang) {
+  const map = {
+    location: { mn: "Байршил", en: "Location" },
+    distance: { mn: "Зам · Цаг", en: "Distance · Time" },
+    elevation: { mn: "Өндөр", en: "Elevation" },
+    season: { mn: "Улирал", en: "Season" },
+    feature: { mn: "Онцлог", en: "Feature" },
+    discovery: { mn: "Нээлт", en: "Discovery" },
+  };
+  return (map[k] || { mn: k, en: k })[lang];
+}
+
+// —————————————————————————————— Packing & weather
+function pagePacking(p) {
+  const sections = p.sections.map(s => {
+    const items = s.items.map(it => `
+      <div class="check-row">
+        <span class="check-box"></span>
+        <span data-mn="${it.mn}" data-en="${it.en}">${it.mn}</span>
+      </div>
+    `).join("");
+    return `
+      <div class="check-section-head" data-mn="${s.h.mn}" data-en="${s.h.en}">${s.h.mn}</div>
+      ${items}
+    `;
+  }).join("");
+
+  const weather = p.weather.map(w => `
+    <div class="w-month ${w.g}" data-mn="${w.m.mn}" data-en="${w.m.en}">${w.m.mn}</div>
+  `).join("");
+
+  return `
+    <section class="page">
+      ${runner(
+        `<span data-mn="Өмнөговь" data-en="South Gobi">Өмнөговь</span>`,
+        `<span data-mn="${p.title.mn}" data-en="${p.title.en}">${p.title.mn}</span>`
+      )}
+      <div style="display:flex; flex-direction:column; gap:24px; flex:1; margin-top:30px;">
+        <div>
+          <div class="eyebrow" data-mn="${p.eyebrow.mn}" data-en="${p.eyebrow.en}">${p.eyebrow.mn}</div>
+          <h1 class="display" style="font-size:56px; margin-top:10px;" data-mn="${p.title.mn}" data-en="${p.title.en}">${p.title.mn}</h1>
+          <p style="font-family:var(--ff-display); font-size:18px; line-height:1.45; color:var(--ink-2); margin-top:10px; max-width:55ch;" data-mn="${p.lede.mn}" data-en="${p.lede.en}">${p.lede.mn}</p>
+        </div>
+
+        <div>
+          <div class="eyebrow" data-mn="Хэзээ очих нь зохистой" data-en="When to go">Хэзээ очих нь зохистой</div>
+          <div class="weather-strip">${weather}</div>
+          <div style="display:flex; gap:20px; margin-top:10px; font-family:var(--ff-mono); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3);">
+            <span><span style="display:inline-block; width:10px; height:10px; background:var(--accent-soft); border:1px solid var(--accent); margin-right:6px; vertical-align:middle;"></span><span data-mn="Хамгийн тохиромжтой" data-en="Best">Хамгийн тохиромжтой</span></span>
+            <span><span style="display:inline-block; width:10px; height:10px; background:color-mix(in oklab, var(--accent-soft) 40%, var(--paper)); border:1px solid var(--rule); margin-right:6px; vertical-align:middle;"></span><span data-mn="Болох" data-en="Shoulder">Болох</span></span>
+            <span><span style="display:inline-block; width:10px; height:10px; background:var(--paper); border:1px solid var(--rule); opacity:0.5; margin-right:6px; vertical-align:middle;"></span><span data-mn="Зөвлөгдөхгүй" data-en="Avoid">Зөвлөгдөхгүй</span></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow" data-mn="Багажийн жагсаалт" data-en="Packing list">Багажийн жагсаалт</div>
+          <div class="check-grid">${sections}</div>
+        </div>
+      </div>
+      ${footer(`14`, `<span data-mn="Бүлэг 06 · Багаж" data-en="Chapter 06 · Packing">Бүлэг 06 · Багаж</span>`)}
+    </section>
+  `;
+}
+
+// —————————————————————————————— Etiquette
+function pageEtiquette(e) {
+  const rules = e.rules.map((r, i) => `
+    <li>
+      <span class="etiq-num">${String(i + 1).padStart(2, "0")}</span>
+      <div class="etiq-body">
+        <h4 data-mn="${r.h.mn}" data-en="${r.h.en}">${r.h.mn}</h4>
+        <p data-mn="${r.p.mn}" data-en="${r.p.en}">${r.p.mn}</p>
+      </div>
+    </li>
+  `).join("");
+
+  const dos = e.dos.map(d => `<li data-mn="${d.mn}" data-en="${d.en}">${d.mn}</li>`).join("");
+  const donts = e.donts.map(d => `<li data-mn="${d.mn}" data-en="${d.en}">${d.mn}</li>`).join("");
+
+  return `
+    <section class="page">
+      ${runner(
+        `<span data-mn="Өмнөговь" data-en="South Gobi">Өмнөговь</span>`,
+        `<span data-mn="${e.title.mn}" data-en="${e.title.en}">${e.title.mn}</span>`
+      )}
+      <div style="display:flex; flex-direction:column; gap:22px; flex:1; margin-top:30px;">
+        <div>
+          <div class="eyebrow" data-mn="${e.eyebrow.mn}" data-en="${e.eyebrow.en}">${e.eyebrow.mn}</div>
+          <h1 class="display" style="font-size:56px; margin-top:10px;" data-mn="${e.title.mn}" data-en="${e.title.en}">${e.title.mn}</h1>
+          <p style="font-family:var(--ff-display); font-size:17px; line-height:1.45; color:var(--ink-2); margin-top:10px; max-width:60ch;" data-mn="${e.lede.mn}" data-en="${e.lede.en}">${e.lede.mn}</p>
+        </div>
+        <div class="cols-12-8">
+          <ul class="etiq-list" style="margin:0;">${rules}</ul>
+          <div>
+            <div class="dos-donts" style="grid-template-columns:1fr; gap:14px; margin-top:0;">
+              <div class="dd-card dd-yes">
+                <h5 data-mn="Хийх" data-en="Do">Хийх</h5>
+                <ul>${dos}</ul>
+              </div>
+              <div class="dd-card dd-no">
+                <h5 data-mn="Бүү хий" data-en="Don't">Бүү хий</h5>
+                <ul>${donts}</ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      ${footer(`16`, `<span data-mn="Бүлэг 07 · Соёл" data-en="Chapter 07 · Culture">Бүлэг 07 · Соёл</span>`)}
+    </section>
+  `;
+}
+
+// —————————————————————————————— Food & phrasebook
+function pageFood(f) {
+  const dishes = f.dishes.map(d => `
+    <div style="padding:14px 0; border-top:1px solid var(--rule);">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+        <h4 style="font-family:var(--ff-display); font-size:20px; color:var(--ink);" data-mn="${d.mn}" data-en="${d.en}">${d.mn}</h4>
+      </div>
+      <p style="margin:4px 0 0; font-size:10.5px; color:var(--ink-2); line-height:1.5;" data-mn="${d.p.mn}" data-en="${d.p.en}">${d.p.mn}</p>
+    </div>
+  `).join("");
+
+  const phrases = f.phrases.map(p => `
+    <div class="phrase">
+      <div class="phrase-mn">${p.mn}</div>
+      <div class="phrase-en">${p.en}</div>
+      <div class="phrase-say">· ${p.say}</div>
+    </div>
+  `).join("");
+
+  return `
+    <section class="page">
+      ${runner(
+        `<span data-mn="Өмнөговь" data-en="South Gobi">Өмнөговь</span>`,
+        `<span data-mn="${f.title.mn}" data-en="${f.title.en}">${f.title.mn}</span>`
+      )}
+      <div style="display:flex; flex-direction:column; gap:22px; flex:1; margin-top:30px;">
+        <div>
+          <div class="eyebrow" data-mn="${f.eyebrow.mn}" data-en="${f.eyebrow.en}">${f.eyebrow.mn}</div>
+          <h1 class="display" style="font-size:56px; margin-top:10px;" data-mn="${f.title.mn}" data-en="${f.title.en}">${f.title.mn}</h1>
+        </div>
+        <div class="cols-2" style="align-items:start;">
+          <div>
+            <div class="eyebrow" data-mn="Хоол" data-en="Food">Хоол</div>
+            <p style="font-family:var(--ff-display); font-size:16px; line-height:1.45; color:var(--ink-2); margin-top:8px;" data-mn="${f.foodLede.mn}" data-en="${f.foodLede.en}">${f.foodLede.mn}</p>
+            <div style="margin-top:8px;">${dishes}</div>
+          </div>
+          <div>
+            <div class="eyebrow" data-mn="Хэллэг" data-en="Phrasebook">Хэллэг</div>
+            <p style="font-family:var(--ff-display); font-size:16px; line-height:1.45; color:var(--ink-2); margin-top:8px;" data-mn="${f.phrasesLede.mn}" data-en="${f.phrasesLede.en}">${f.phrasesLede.mn}</p>
+            <div style="margin-top:8px;">${phrases}</div>
+          </div>
+        </div>
+      </div>
+      ${footer(`18`, `<span data-mn="Бүлэг 08 · Хоол ба хэллэг" data-en="Chapter 08 · Food & words">Бүлэг 08 · Хоол ба хэллэг</span>`)}
+    </section>
+  `;
+}
+
+// —————————————————————————————— Booking & budget
+function pageBooking(b) {
+  const budget = b.budget.map(row => `
+    <div style="display:grid; grid-template-columns:1fr auto; gap:14px; padding:11px 0; border-bottom:1px dotted var(--rule); align-items:baseline;">
+      <span style="font-size:11px; color:var(--ink-2);" data-mn="${row.lbl.mn}" data-en="${row.lbl.en}">${row.lbl.mn}</span>
+      <span style="font-family:var(--ff-mono); font-size:11px; color:var(--ink); letter-spacing:0.04em;">${row.val}</span>
+    </div>
+  `).join("");
+
+  const cards = b.cards.map(c => `
+    <div class="booking-card">
+      <div>
+        <div class="caps" style="font-size:9px; letter-spacing:0.16em; margin-bottom:4px;" data-mn="${c.caps.mn}" data-en="${c.caps.en}">${c.caps.mn}</div>
+        <h4 data-mn="${c.h.mn}" data-en="${c.h.en}">${c.h.mn}</h4>
+        <p data-mn="${c.p.mn}" data-en="${c.p.en}">${c.p.mn}</p>
+      </div>
+      <div class="qr" aria-hidden="true"></div>
+    </div>
+  `).join("");
+
+  return `
+    <section class="page">
+      ${runner(
+        `<span data-mn="Өмнөговь" data-en="South Gobi">Өмнөговь</span>`,
+        `<span data-mn="${b.title.mn}" data-en="${b.title.en}">${b.title.mn}</span>`
+      )}
+      <div style="display:flex; flex-direction:column; gap:22px; flex:1; margin-top:30px;">
+        <div>
+          <div class="eyebrow" data-mn="${b.eyebrow.mn}" data-en="${b.eyebrow.en}">${b.eyebrow.mn}</div>
+          <h1 class="display" style="font-size:56px; margin-top:10px;" data-mn="${b.title.mn}" data-en="${b.title.en}">${b.title.mn}</h1>
+          <p style="font-family:var(--ff-display); font-size:17px; line-height:1.45; color:var(--ink-2); margin-top:10px; max-width:60ch;" data-mn="${b.lede.mn}" data-en="${b.lede.en}">${b.lede.mn}</p>
+        </div>
+        <div class="cols-2" style="align-items:start; gap:40px;">
+          <div>
+            <div class="eyebrow" data-mn="Төсөв · нэг хүнд" data-en="Budget · per person">Төсөв · нэг хүнд</div>
+            <div style="margin-top:12px;">${budget}</div>
+            <div style="margin-top:16px; font-family:var(--ff-mono); font-size:10px; color:var(--accent-deep); letter-spacing:0.08em;">
+              <span data-mn="НИЙТ · 350–550 USD" data-en="TOTAL · USD 350–550">НИЙТ · 350–550 USD</span>
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow" data-mn="Захиалга" data-en="Book via QR">Захиалга</div>
+            <div class="booking-grid" style="grid-template-columns:1fr;">${cards}</div>
+          </div>
+        </div>
+      </div>
+      ${footer(`20`, `<span data-mn="Бүлэг 09 · Захиалга" data-en="Chapter 09 · Booking">Бүлэг 09 · Захиалга</span>`)}
+    </section>
+  `;
+}
+
+// —————————————————————————————— Back cover
+function pageBack(bk) {
+  return `
+    <section class="page back" data-bleed="true">
+      <div class="back-scene">
+        <div class="back-stars"></div>
+      </div>
+      <div class="back-inner">
+        <div>
+          <div class="eyebrow" data-mn="Төгсгөл" data-en="Last word">Төгсгөл</div>
+        </div>
+        <div>
+          <div class="back-quote" data-mn="${bk.quote.mn}" data-en="${bk.quote.en}">${bk.quote.mn}</div>
+          <div class="back-attrib" data-mn="${bk.attrib.mn}" data-en="${bk.attrib.en}">${bk.attrib.mn}</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; font-family:var(--ff-mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:color-mix(in oklab, var(--paper) 70%, transparent);">
+          <span data-mn="${bk.foot.mn}" data-en="${bk.foot.en}">${bk.foot.mn}</span>
+          <span>№ 01 · 2026</span>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+// —————————————————————————————— Build all
+window.buildPages = function () {
+  const c = window.CONTENT;
+  return [
+    pageCover(c.cover),
+    pageWelcome(c.welcome),
+    pageGlance(c.glance),
+    pageRoute(c.route),
+    pageDay(c.day1, "08", "scene-yol", "YOLYN AM · 46 KM"),
+    pageDay(c.day2, "10", "scene-khong", "KHONGORYN ELS · 180 KM"),
+    pageDay(c.day3, "12", "scene-bayan", "BAYANZAG · 160 KM"),
+    pagePacking(c.packing),
+    pageEtiquette(c.etiquette),
+    pageFood(c.food),
+    pageBooking(c.booking),
+    pageBack(c.back),
+  ].join("");
+};
+
+</script>
+<script>
+/* App: language toggle, tweaks, persistence */
+
+(function () {
+  const LS_LANG = "gobi_lang";
+  const LS_TWEAKS = "gobi_tweaks";
+
+  // ——— Language ———
+  function setLang(lang) {
+    document.body.setAttribute("data-lang", lang);
+    // swap text for bilingual nodes
+    document.querySelectorAll("[data-mn][data-en]").forEach(node => {
+      const val = node.getAttribute("data-" + lang);
+      if (val !== null) node.textContent = val;
+    });
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+    });
+    try { localStorage.setItem(LS_LANG, lang); } catch (e) {}
+  }
+
+  // ——— Tweaks ———
+  const PALETTES = [
+    { id: "sand", label: "Sand", sw: "#c9a06e" },
+    { id: "dusk", label: "Dusk", sw: "#7f5aa8" },
+    { id: "bone", label: "Bone", sw: "#b9ad94" },
+    { id: "ember", label: "Ember", sw: "#c4391a" },
+  ];
+  const TYPES = [
+    { id: "editorial", label: "Editorial" },
+    { id: "modern", label: "Modern" },
+    { id: "contrast", label: "Contrast" },
+  ];
+  const DENSITIES = [
+    { id: "compact", label: "Compact" },
+    { id: "comfortable", label: "Comfort" },
+    { id: "airy", label: "Airy" },
+  ];
+  const PAPERS = [
+    { id: "bone", label: "Bone" },
+    { id: "ivory", label: "Ivory" },
+    { id: "kraft", label: "Kraft" },
+    { id: "cloud", label: "Cloud" },
+  ];
+
+  function currentTweaks() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(LS_TWEAKS) || "{}"); } catch (e) {}
+    return { ...window.__TWEAK_DEFAULTS, ...saved };
+  }
+  function applyTweaks(t) {
+    document.body.setAttribute("data-palette", t.palette);
+    document.body.setAttribute("data-type", t.type);
+    document.body.setAttribute("data-density", t.density);
+    document.body.setAttribute("data-paper", t.paper);
+  }
+  function saveTweaks(t) {
+    try { localStorage.setItem(LS_TWEAKS, JSON.stringify(t)); } catch (e) {}
+    try {
+      window.parent.postMessage({ type: "__edit_mode_set_keys", edits: t }, "*");
+    } catch (e) {}
+  }
+
+  function buildSwatchRow(containerId, options, currentId, onPick, useSwatch) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      if (useSwatch) {
+        btn.className = "tweak-swatch";
+        btn.style.setProperty("--sw", opt.sw);
+        btn.title = opt.label;
+      } else {
+        btn.className = "tweak-seg";
+        btn.textContent = opt.label;
+      }
+      btn.setAttribute("aria-pressed", opt.id === currentId ? "true" : "false");
+      btn.addEventListener("click", () => onPick(opt.id));
+      container.appendChild(btn);
+    });
+  }
+
+  function refreshTweaks() {
+    const t = currentTweaks();
+    applyTweaks(t);
+    buildSwatchRow("tw-palette", PALETTES, t.palette, id => { const nt = { ...currentTweaks(), palette: id }; saveTweaks(nt); refreshTweaks(); }, true);
+    buildSwatchRow("tw-type", TYPES, t.type, id => { const nt = { ...currentTweaks(), type: id }; saveTweaks(nt); refreshTweaks(); }, false);
+    buildSwatchRow("tw-density", DENSITIES, t.density, id => { const nt = { ...currentTweaks(), density: id }; saveTweaks(nt); refreshTweaks(); }, false);
+    buildSwatchRow("tw-paper", PAPERS, t.paper, id => { const nt = { ...currentTweaks(), paper: id }; saveTweaks(nt); refreshTweaks(); }, false);
+  }
+
+  // ——— Edit mode protocol ———
+  window.addEventListener("message", e => {
+    const msg = e.data || {};
+    if (msg.type === "__activate_edit_mode") {
+      document.getElementById("tweaks").classList.remove("hidden");
+    } else if (msg.type === "__deactivate_edit_mode") {
+      document.getElementById("tweaks").classList.add("hidden");
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // Build pages
+    document.getElementById("book").innerHTML = window.buildPages();
+
+    // Init language
+    let lang = "mn";
+    try { lang = localStorage.getItem(LS_LANG) || "mn"; } catch (e) {}
+    setLang(lang);
+
+    // Lang buttons
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    // Tweaks
+    refreshTweaks();
+    document.getElementById("tweaks-close").addEventListener("click", () => {
+      document.getElementById("tweaks").classList.add("hidden");
+    });
+
+    // Announce edit mode available
+    try {
+      window.parent.postMessage({ type: "__edit_mode_available" }, "*");
+    } catch (e) {}
+  });
+})();
+
+</script>
+</body>
+</html>
